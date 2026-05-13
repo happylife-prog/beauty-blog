@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STAFF | LUMIÈRE BEAUTÉ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="header__logo">LUMIÈRE BEAUTÉ<span>Esthetic & Nail Salon</span></a>
+      <nav class="nav">
+        <ul class="nav__list">
+          <li><a href="index.html" class="nav__link">HOME</a></li>
+          <li><a href="menu.html" class="nav__link">MENU</a></li>
+          <li><a href="gallery.html" class="nav__link">GALLERY</a></li>
+          <li><a href="staff.html" class="nav__link">STAFF</a></li>
+          <li><a href="blog.html" class="nav__link">BLOG</a></li>
+          <li><a href="contact.html" class="nav__link">CONTACT</a></li>
+        </ul>
+      </nav>
+      <a href="reserve.html" class="header__cta">オンライン予約</a>
+      <button class="hamburger" aria-label="メニュー"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+  <div class="mobile-nav">
+    <button class="mobile-nav__close">✕</button>
+    <ul class="mobile-nav__list">
+      <li><a href="index.html" class="mobile-nav__link">HOME</a></li>
+      <li><a href="menu.html" class="mobile-nav__link">MENU</a></li>
+      <li><a href="gallery.html" class="mobile-nav__link">GALLERY</a></li>
+      <li><a href="staff.html" class="mobile-nav__link">STAFF</a></li>
+      <li><a href="blog.html" class="mobile-nav__link">BLOG</a></li>
+      <li><a href="contact.html" class="mobile-nav__link">CONTACT</a></li>
+    </ul>
+    <a href="reserve.html" class="btn btn--primary" style="margin-top:40px;justify-content:center;">オンライン予約</a>
+  </div>
+
+  <section class="page-hero">
+    <div class="container">
+      <p class="page-hero__eyebrow">Our Staff</p>
+      <h1 class="page-hero__title">スタッフ紹介</h1>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section__header" data-reveal>
+        <p class="section__eyebrow">Specialists</p>
+        <h2 class="section__title">担当スタッフ</h2>
+        <p class="section__desc">経験豊富なスペシャリストが、お一人おひとりに合わせた施術をご提供します。</p>
+      </div>
+
+      <!-- スタッフ詳細カード -->
+      <div style="display:flex;flex-direction:column;gap:64px">
+
+        <div style="display:grid;grid-template-columns:1fr 2fr;gap:48px;align-items:center" data-reveal>
+          <div class="staff-card" style="border:none;box-shadow:var(--shadow)">
+            <div class="staff-card__photo" style="font-size:5rem">👩</div>
+            <div class="staff-card__body">
+              <p class="staff-card__role">オーナー / フェイシャルエステティシャン</p>
+              <h3 class="staff-card__name">田中 さくら</h3>
+              <div class="staff-card__tags">
+                <span class="staff-card__tag">フェイシャル</span>
+                <span class="staff-card__tag">小顔ケア</span>
+                <span class="staff-card__tag">ハーブピーリング</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <p class="section__eyebrow" style="text-align:left">Profile</p>
+            <h3 style="font-family:var(--font-serif);font-size:1.5rem;margin-bottom:16px">田中 さくら</h3>
+            <p style="color:var(--color-text-light);line-height:2;margin-bottom:20px">
+              フランス・パリの美容学校を卒業後、現地サロンで3年の研鑽を積む。帰国後、都内の高級エステサロンで12年のキャリアを経て、2018年に独立。
+            </p>
+            <p style="color:var(--color-text-light);line-height:2;margin-bottom:24px">
+              「お客様の肌と向き合うことが何より好き」という言葉通り、丁寧なカウンセリングと確かな技術で多くのリピーターを持つ。特に小顔フェイシャルとハーブピーリングが得意。
+            </p>
+            <div style="display:flex;gap:24px;flex-wrap:wrap">
+              <div>
+                <p style="font-size:0.72rem;color:var(--color-text-light);margin-bottom:4px">保有資格</p>
+                <p style="font-size:0.88rem;font-weight:500">国際エステティシャン / アロマセラピスト</p>
+              </div>
+              <div>
+                <p style="font-size:0.72rem;color:var(--color-text-light);margin-bottom:4px">経験年数</p>
+                <p style="font-size:0.88rem;font-weight:500">15年</p>
+              </div>
+            </div>
+            <div style="margin-top:28px">
+              <a href="reserve.html" class="btn btn--primary">田中を指名して予約</a>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:2fr 1fr;gap:48px;align-items:center" data-reveal>
+          <div>
+            <p class="section__eyebrow" style="text-align:left">Profile</p>
+            <h3 style="font-family:var(--font-serif);font-size:1.5rem;margin-bottom:16px">山本 あおい</h3>
+            <p style="color:var(--color-text-light);line-height:2;margin-bottom:20px">
+              大学卒業後、美容専門学校にてボディケアとリンパドレナージュを専門的に学ぶ。スウェーデン式マッサージの国際資格を取得し、2020年に入社。
+            </p>
+            <p style="color:var(--color-text-light);line-height:2;margin-bottom:24px">
+              「身体の内側から変わる実感を届けたい」をモットーに、ひとりひとりの体質・体調に合わせたボディケアを提供。むくみ・冷えのお悩みを抱えるお客様から厚い信頼を得ている。
+            </p>
+            <div style="display:flex;gap:24px;flex-wrap:wrap">
+              <div>
+                <p style="font-size:0.72rem;color:var(--color-text-light);margin-bottom:4px">保有資格</p>
+                <p style="font-size:0.88rem;font-weight:500">リンパドレナージュ認定 / スウェーデン式マッサージ</p>
+              </div>
+              <div>
+                <p style="font-size:0.72rem;color:var(--color-text-light);margin-bottom:4px">経験年数</p>
+                <p style="font-size:0.88rem;font-weight:500">6年</p>
+              </div>
+            </div>
+            <div style="margin-top:28px">
+              <a href="reserve.html" class="btn btn--primary">山本を指名して予約</a>
+            </div>
+          </div>
+          <div class="staff-card" style="border:none;box-shadow:var(--shadow)">
+            <div class="staff-card__photo" style="font-size:5rem">👩‍🦱</div>
+            <div class="staff-card__body">
+              <p class="staff-card__role">ボディエステティシャン</p>
+              <h3 class="staff-card__name">山本 あおい</h3>
+              <div class="staff-card__tags">
+                <span class="staff-card__tag">リンパドレナージュ</span>
+                <span class="staff-card__tag">ボディケア</span>
+                <span class="staff-card__tag">アロマ</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 2fr;gap:48px;align-items:center" data-reveal>
+          <div class="staff-card" style="border:none;box-shadow:var(--shadow)">
+            <div class="staff-card__photo" style="font-size:5rem">💅</div>
+            <div class="staff-card__body">
+              <p class="staff-card__role">ネイルアーティスト</p>
+              <h3 class="staff-card__name">佐藤 みく</h3>
+              <div class="staff-card__tags">
+                <span class="staff-card__tag">ジェルネイル</span>
+                <span class="staff-card__tag">3Dアート</span>
+                <span class="staff-card__tag">ブライダル</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <p class="section__eyebrow" style="text-align:left">Profile</p>
+            <h3 style="font-family:var(--font-serif);font-size:1.5rem;margin-bottom:16px">佐藤 みく</h3>
+            <p style="color:var(--color-text-light);line-height:2;margin-bottom:20px">
+              ネイル専門学校卒業後、表参道の人気サロンで7年間ネイルアーティストとして活躍。繊細な手技と感性豊かなデザイン提案で、数多くのコンテスト入賞歴を持つ。
+            </p>
+            <p style="color:var(--color-text-light);line-height:2;margin-bottom:24px">
+              「指先から始まるおしゃれ」をテーマに、お客様のライフスタイルやファッションに合わせたデザインを提案。ブライダルネイルの実績も豊富で、大切な日を美しく演出する。
+            </p>
+            <div style="display:flex;gap:24px;flex-wrap:wrap">
+              <div>
+                <p style="font-size:0.72rem;color:var(--color-text-light);margin-bottom:4px">保有資格</p>
+                <p style="font-size:0.88rem;font-weight:500">JNECネイリスト技能検定1級 / ジェル検定上級</p>
+              </div>
+              <div>
+                <p style="font-size:0.72rem;color:var(--color-text-light);margin-bottom:4px">経験年数</p>
+                <p style="font-size:0.88rem;font-weight:500">9年</p>
+              </div>
+            </div>
+            <div style="margin-top:28px">
+              <a href="reserve.html" class="btn btn--primary">佐藤を指名して予約</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="container">
+      <p class="cta-section__eyebrow">RESERVATION</p>
+      <h2 class="cta-section__title">担当スタッフを指名して<br>ご予約いただけます</h2>
+      <p class="cta-section__desc">オンライン予約フォームからスタッフを選んで、そのまま日時の指定まで完了できます。</p>
+      <a href="reserve.html" class="btn btn--white btn--lg">今すぐ予約する →</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div><p class="footer__logo">LUMIÈRE BEAUTÉ</p><p class="footer__about">渋谷の完全個室エステ・ネイルサロン。</p></div>
+        <div>
+          <p class="footer__heading">Navigation</p>
+          <ul class="footer__links">
+            <li><a href="index.html">HOME</a></li><li><a href="menu.html">MENU</a></li>
+            <li><a href="gallery.html">GALLERY</a></li><li><a href="staff.html">STAFF</a></li>
+            <li><a href="blog.html">BLOG</a></li><li><a href="contact.html">CONTACT</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer__heading">Info</p>
+          <ul class="footer__links">
+            <li>📍 東京都渋谷区〇〇1-2-3</li><li>📞 03-XXXX-XXXX</li><li>🕐 10:00〜20:00（火曜定休）</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom"><p>© 2026 LUMIÈRE BEAUTÉ. All rights reserved.</p></div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

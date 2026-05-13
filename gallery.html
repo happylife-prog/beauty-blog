@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GALLERY | LUMIÈRE BEAUTÉ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .gallery__grid--large { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+    .lightbox { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.85); z-index:300; align-items:center; justify-content:center; }
+    .lightbox.open { display:flex; }
+    .lightbox__img { max-width:90vw; max-height:85vh; border-radius:12px; object-fit:contain; }
+    .lightbox__content { position:relative; text-align:center; }
+    .lightbox__placeholder { width:min(480px,85vw); aspect-ratio:1; background:linear-gradient(135deg,var(--color-secondary),var(--color-accent)); border-radius:12px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; }
+    .lightbox__placeholder-icon { font-size:5rem; }
+    .lightbox__caption { color:white; margin-top:16px; font-size:0.9rem; }
+    .lightbox__close { position:absolute; top:-48px; right:0; background:none; border:none; color:white; font-size:2rem; cursor:pointer; }
+    .lightbox__nav { position:fixed; top:50%; transform:translateY(-50%); background:rgba(255,255,255,0.15); border:none; color:white; font-size:2rem; width:56px; height:56px; border-radius:50%; cursor:pointer; transition:background 0.2s; }
+    .lightbox__nav:hover { background:rgba(255,255,255,0.3); }
+    .lightbox__prev { left:20px; }
+    .lightbox__next { right:20px; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="header__logo">LUMIÈRE BEAUTÉ<span>Esthetic & Nail Salon</span></a>
+      <nav class="nav">
+        <ul class="nav__list">
+          <li><a href="index.html" class="nav__link">HOME</a></li>
+          <li><a href="menu.html" class="nav__link">MENU</a></li>
+          <li><a href="gallery.html" class="nav__link">GALLERY</a></li>
+          <li><a href="staff.html" class="nav__link">STAFF</a></li>
+          <li><a href="blog.html" class="nav__link">BLOG</a></li>
+          <li><a href="contact.html" class="nav__link">CONTACT</a></li>
+        </ul>
+      </nav>
+      <a href="reserve.html" class="header__cta">オンライン予約</a>
+      <button class="hamburger" aria-label="メニュー"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+  <div class="mobile-nav">
+    <button class="mobile-nav__close">✕</button>
+    <ul class="mobile-nav__list">
+      <li><a href="index.html" class="mobile-nav__link">HOME</a></li>
+      <li><a href="menu.html" class="mobile-nav__link">MENU</a></li>
+      <li><a href="gallery.html" class="mobile-nav__link">GALLERY</a></li>
+      <li><a href="staff.html" class="mobile-nav__link">STAFF</a></li>
+      <li><a href="blog.html" class="mobile-nav__link">BLOG</a></li>
+      <li><a href="contact.html" class="mobile-nav__link">CONTACT</a></li>
+    </ul>
+    <a href="reserve.html" class="btn btn--primary" style="margin-top:40px;justify-content:center;">オンライン予約</a>
+  </div>
+
+  <section class="page-hero">
+    <div class="container">
+      <p class="page-hero__eyebrow">Nail Gallery</p>
+      <h1 class="page-hero__title">ネイルギャラリー</h1>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <!-- フィルター -->
+      <div class="menu-tabs" id="gallery-filter">
+        <button class="menu-tab active" onclick="filterGallery('all', this)">すべて</button>
+        <button class="menu-tab" onclick="filterGallery('simple', this)">シンプル</button>
+        <button class="menu-tab" onclick="filterGallery('art', this)">アート</button>
+        <button class="menu-tab" onclick="filterGallery('french', this)">フレンチ</button>
+        <button class="menu-tab" onclick="filterGallery('seasonal', this)">季節</button>
+        <button class="menu-tab" onclick="filterGallery('bridal', this)">ブライダル</button>
+      </div>
+
+      <div class="gallery__grid gallery__grid--large" id="gallery-grid"></div>
+
+      <div style="text-align:center;margin-top:48px" data-reveal>
+        <a href="reserve.html" class="btn btn--primary btn--lg">このデザインで予約する</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ライトボックス -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <button class="lightbox__nav lightbox__prev" onclick="changePhoto(-1)">‹</button>
+    <div class="lightbox__content">
+      <button class="lightbox__close" onclick="closeLightbox()">✕</button>
+      <div id="lightbox-inner"></div>
+      <p class="lightbox__caption" id="lightbox-caption"></p>
+    </div>
+    <button class="lightbox__nav lightbox__next" onclick="changePhoto(1)">›</button>
+  </div>
+
+  <section class="cta-section">
+    <div class="container">
+      <p class="cta-section__eyebrow">RESERVATION</p>
+      <h2 class="cta-section__title">お気に入りのデザインで<br>ご予約ください</h2>
+      <p class="cta-section__desc">気になるデザインの画像を保存して、予約時のご要望欄にお伝えください。</p>
+      <a href="reserve.html" class="btn btn--white btn--lg">今すぐ予約する →</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div><p class="footer__logo">LUMIÈRE BEAUTÉ</p><p class="footer__about">渋谷の完全個室エステ・ネイルサロン。</p></div>
+        <div>
+          <p class="footer__heading">Navigation</p>
+          <ul class="footer__links">
+            <li><a href="index.html">HOME</a></li><li><a href="menu.html">MENU</a></li>
+            <li><a href="gallery.html">GALLERY</a></li><li><a href="staff.html">STAFF</a></li>
+            <li><a href="blog.html">BLOG</a></li><li><a href="contact.html">CONTACT</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer__heading">Info</p>
+          <ul class="footer__links">
+            <li>📍 東京都渋谷区〇〇1-2-3</li><li>📞 03-XXXX-XXXX</li><li>🕐 10:00〜20:00（火曜定休）</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom"><p>© 2026 LUMIÈRE BEAUTÉ. All rights reserved.</p></div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    const GALLERY = [
+      { icon:'💅', label:'ニュアンスネイル', tag:'simple', color:'#f5d5e2' },
+      { icon:'🌸', label:'フラワーアート', tag:'art', color:'#fce4ec' },
+      { icon:'✨', label:'グリッターネイル', tag:'art', color:'#f8bbd0' },
+      { icon:'🤍', label:'シンプルホワイト', tag:'simple', color:'#fdf2f6' },
+      { icon:'🌙', label:'ムーンフレンチ', tag:'french', color:'#ede7f6' },
+      { icon:'🦋', label:'バタフライアート', tag:'art', color:'#e8eaf6' },
+      { icon:'🌿', label:'ボタニカルネイル', tag:'seasonal', color:'#e8f5e9' },
+      { icon:'🌺', label:'サマーネイル', tag:'seasonal', color:'#fff8e1' },
+      { icon:'❄️', label:'冬のネイル', tag:'seasonal', color:'#e3f2fd' },
+      { icon:'💍', label:'ブライダルネイル', tag:'bridal', color:'#fce4ec' },
+      { icon:'🌹', label:'ローズアート', tag:'art', color:'#ffebee' },
+      { icon:'🎀', label:'フレンチリボン', tag:'french', color:'#fdf2f6' },
+      { icon:'💎', label:'ストーンアート', tag:'art', color:'#e8eaf6' },
+      { icon:'🌷', label:'春ネイル', tag:'seasonal', color:'#fce4ec' },
+      { icon:'🍂', label:'秋ネイル', tag:'seasonal', color:'#fff3e0' },
+      { icon:'👰', label:'ウェディングネイル', tag:'bridal', color:'#f3e5f5' },
+      { icon:'🌊', label:'マリンネイル', tag:'seasonal', color:'#e3f2fd' },
+      { icon:'🫧', label:'バブルフレンチ', tag:'french', color:'#e8f4fd' },
+    ];
+
+    let currentIdx = 0;
+    let filtered = [...GALLERY];
+
+    function renderGallery(items) {
+      document.getElementById('gallery-grid').innerHTML = items.map((item, i) => `
+        <div class="gallery__item" onclick="openLightbox(${GALLERY.indexOf(item)})" style="background:${item.color}">
+          <div class="gallery__placeholder">
+            <span class="gallery__placeholder-icon">${item.icon}</span>
+            <span>${item.label}</span>
+          </div>
+          <div class="gallery__item-overlay"></div>
+        </div>`).join('');
+    }
+
+    function filterGallery(tag, btn) {
+      filtered = tag === 'all' ? [...GALLERY] : GALLERY.filter(g => g.tag === tag);
+      renderGallery(filtered);
+      document.querySelectorAll('.menu-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function openLightbox(idx) {
+      currentIdx = idx;
+      updateLightbox();
+      document.getElementById('lightbox').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox(e) {
+      if (e && e.target !== document.getElementById('lightbox') && !e.target.classList.contains('lightbox__close')) return;
+      document.getElementById('lightbox').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function changePhoto(delta) {
+      currentIdx = (currentIdx + delta + GALLERY.length) % GALLERY.length;
+      updateLightbox();
+    }
+
+    function updateLightbox() {
+      const item = GALLERY[currentIdx];
+      document.getElementById('lightbox-inner').innerHTML = `
+        <div class="lightbox__placeholder" style="background:linear-gradient(135deg,${item.color},#f5d5e2)">
+          <span class="lightbox__placeholder-icon">${item.icon}</span>
+        </div>`;
+      document.getElementById('lightbox-caption').textContent = item.label;
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft') changePhoto(-1);
+      if (e.key === 'ArrowRight') changePhoto(1);
+      if (e.key === 'Escape') closeLightbox({target: document.getElementById('lightbox')});
+    });
+
+    renderGallery(GALLERY);
+  </script>
+</body>
+</html>

@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>オンライン予約 | LUMIÈRE BEAUTÉ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="header__logo">LUMIÈRE BEAUTÉ<span>Esthetic & Nail Salon</span></a>
+      <nav class="nav">
+        <ul class="nav__list">
+          <li><a href="index.html" class="nav__link">HOME</a></li>
+          <li><a href="menu.html" class="nav__link">MENU</a></li>
+          <li><a href="gallery.html" class="nav__link">GALLERY</a></li>
+          <li><a href="staff.html" class="nav__link">STAFF</a></li>
+          <li><a href="blog.html" class="nav__link">BLOG</a></li>
+          <li><a href="contact.html" class="nav__link">CONTACT</a></li>
+        </ul>
+      </nav>
+      <a href="reserve.html" class="header__cta">オンライン予約</a>
+      <button class="hamburger" aria-label="メニュー"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <div class="mobile-nav">
+    <button class="mobile-nav__close">✕</button>
+    <ul class="mobile-nav__list">
+      <li><a href="index.html" class="mobile-nav__link">HOME</a></li>
+      <li><a href="menu.html" class="mobile-nav__link">MENU</a></li>
+      <li><a href="gallery.html" class="mobile-nav__link">GALLERY</a></li>
+      <li><a href="staff.html" class="mobile-nav__link">STAFF</a></li>
+      <li><a href="blog.html" class="mobile-nav__link">BLOG</a></li>
+      <li><a href="contact.html" class="mobile-nav__link">CONTACT</a></li>
+    </ul>
+  </div>
+
+  <section class="page-hero">
+    <div class="container">
+      <p class="page-hero__eyebrow">Online Reservation</p>
+      <h1 class="page-hero__title">オンライン予約</h1>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="reserve-wrap">
+
+        <!-- ステップインジケーター -->
+        <div class="reserve-steps" id="step-indicator">
+          <div class="reserve-step active" data-step="1">
+            <div class="reserve-step__num">1</div>
+            <div class="reserve-step__label">メニュー</div>
+          </div>
+          <div class="reserve-step" data-step="2">
+            <div class="reserve-step__num">2</div>
+            <div class="reserve-step__label">スタッフ</div>
+          </div>
+          <div class="reserve-step" data-step="3">
+            <div class="reserve-step__num">3</div>
+            <div class="reserve-step__label">日時</div>
+          </div>
+          <div class="reserve-step" data-step="4">
+            <div class="reserve-step__num">4</div>
+            <div class="reserve-step__label">お客様情報</div>
+          </div>
+          <div class="reserve-step" data-step="5">
+            <div class="reserve-step__num">5</div>
+            <div class="reserve-step__label">確認</div>
+          </div>
+        </div>
+
+        <!-- STEP 1: メニュー選択 -->
+        <div class="reserve-panel active" id="panel-1">
+          <h2 class="reserve-panel__title">ご希望のメニューを選んでください</h2>
+
+          <div class="service-cards" style="margin-bottom:32px">
+            <div class="service-card" id="cat-esthetic" onclick="selectCategory('esthetic')">
+              <div class="service-card__icon">✨</div>
+              <h3 class="service-card__name">エステ</h3>
+              <p class="service-card__desc">フェイシャル・ボディ・リンパケア</p>
+            </div>
+            <div class="service-card" id="cat-nail" onclick="selectCategory('nail')">
+              <div class="service-card__icon">💅</div>
+              <h3 class="service-card__name">ネイル</h3>
+              <p class="service-card__desc">ジェルネイル・ケア・アート</p>
+            </div>
+          </div>
+
+          <div id="menu-list" class="menu-select-grid" style="display:none"></div>
+
+          <div class="reserve-nav">
+            <div></div>
+            <button class="btn btn--primary" onclick="goStep(2)" id="btn-step1" disabled>次へ →</button>
+          </div>
+        </div>
+
+        <!-- STEP 2: スタッフ選択 -->
+        <div class="reserve-panel" id="panel-2">
+          <h2 class="reserve-panel__title">担当スタッフを選んでください</h2>
+          <p class="reserve-panel__subtitle">「指名なし」でもご予約いただけます</p>
+          <div class="staff-select-grid" id="staff-list"></div>
+          <div class="reserve-nav">
+            <button class="btn btn--outline" onclick="goStep(1)">← 戻る</button>
+            <button class="btn btn--primary" onclick="goStep(3)" id="btn-step2" disabled>次へ →</button>
+          </div>
+        </div>
+
+        <!-- STEP 3: 日時選択 -->
+        <div class="reserve-panel" id="panel-3">
+          <h2 class="reserve-panel__title">ご希望の日時を選んでください</h2>
+          <p class="reserve-panel__subtitle">🔴 火曜日は定休日です</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start">
+            <div>
+              <div class="calendar" id="calendar"></div>
+            </div>
+            <div>
+              <p style="font-size:0.85rem;color:var(--color-text-light);margin-bottom:16px" id="selected-date-label">日付を選択してください</p>
+              <div class="time-slots" id="time-slots"></div>
+            </div>
+          </div>
+          <div class="reserve-nav">
+            <button class="btn btn--outline" onclick="goStep(2)">← 戻る</button>
+            <button class="btn btn--primary" onclick="goStep(4)" id="btn-step3" disabled>次へ →</button>
+          </div>
+        </div>
+
+        <!-- STEP 4: お客様情報 -->
+        <div class="reserve-panel" id="panel-4">
+          <h2 class="reserve-panel__title">お客様情報を入力してください</h2>
+          <form id="customer-form" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">お名前（漢字）<span class="required">必須</span></label>
+                <input type="text" class="form-input" id="name" placeholder="山田 花子" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">お名前（ふりがな）<span class="required">必須</span></label>
+                <input type="text" class="form-input" id="kana" placeholder="やまだ はなこ" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">メールアドレス<span class="required">必須</span></label>
+              <input type="email" class="form-input" id="email" placeholder="example@email.com" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">電話番号<span class="required">必須</span></label>
+              <input type="tel" class="form-input" id="tel" placeholder="090-XXXX-XXXX" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">来店回数</label>
+              <select class="form-input" id="visit-count">
+                <option value="first">はじめてのご来店</option>
+                <option value="repeat">2回目以降</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">ご要望・アレルギー等</label>
+              <textarea class="form-textarea" id="note" placeholder="お肌のお悩み、アレルギー、ご要望などお気軽にご記入ください。"></textarea>
+            </div>
+          </form>
+          <div class="reserve-nav">
+            <button class="btn btn--outline" onclick="goStep(3)">← 戻る</button>
+            <button class="btn btn--primary" onclick="goToConfirm()">確認画面へ →</button>
+          </div>
+        </div>
+
+        <!-- STEP 5: 確認 -->
+        <div class="reserve-panel" id="panel-5">
+          <h2 class="reserve-panel__title">予約内容のご確認</h2>
+          <dl class="confirm-box" id="confirm-box"></dl>
+          <p style="font-size:0.84rem;color:var(--color-text-light);line-height:1.9;margin-bottom:24px">
+            ご予約確定後、登録いただいたメールアドレスに確認メールをお送りします。<br>
+            キャンセルは前日18時までにお電話にてご連絡ください。
+          </p>
+          <div class="reserve-nav">
+            <button class="btn btn--outline" onclick="goStep(4)">← 戻る</button>
+            <button class="btn btn--primary btn--lg" onclick="submitReservation()">予約を確定する</button>
+          </div>
+        </div>
+
+        <!-- 完了 -->
+        <div class="reserve-panel" id="panel-done">
+          <div style="text-align:center;padding:48px 0">
+            <div style="font-size:4rem;margin-bottom:20px">🎉</div>
+            <h2 style="font-family:var(--font-serif);font-size:1.8rem;margin-bottom:16px">ご予約ありがとうございます！</h2>
+            <p style="color:var(--color-text-light);line-height:1.9;margin-bottom:12px">
+              ご登録のメールアドレスに確認メールをお送りしました。<br>
+              ご来店を心よりお待ちしております。
+            </p>
+            <p style="font-size:0.85rem;color:var(--color-text-light);margin-bottom:40px">
+              ※ メールが届かない場合はお手数ですがお電話にてご確認ください。<br>
+              📞 03-XXXX-XXXX（10:00〜20:00 / 火曜定休）
+            </p>
+            <a href="index.html" class="btn btn--primary">トップページへ戻る</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <p class="footer__logo">LUMIÈRE BEAUTÉ</p>
+          <p class="footer__about">渋谷の完全個室エステ・ネイルサロン。</p>
+        </div>
+        <div>
+          <p class="footer__heading">Navigation</p>
+          <ul class="footer__links">
+            <li><a href="index.html">HOME</a></li>
+            <li><a href="menu.html">MENU</a></li>
+            <li><a href="gallery.html">GALLERY</a></li>
+            <li><a href="staff.html">STAFF</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer__heading">Info</p>
+          <ul class="footer__links">
+            <li>📍 東京都渋谷区〇〇1-2-3</li>
+            <li>📞 03-XXXX-XXXX</li>
+            <li>🕐 10:00〜20:00（火曜定休）</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom"><p>© 2026 LUMIÈRE BEAUTÉ. All rights reserved.</p></div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    /* ===== データ定義 ===== */
+    const MENUS = {
+      esthetic: [
+        { id:'e1', name:'小顔フェイシャルエステ', desc:'リンパドレナージュ×フェイシャル', price:'¥13,000〜', time:'90分' },
+        { id:'e2', name:'全身リンパドレナージュ', desc:'全身の巡りを整えるボディケア', price:'¥18,000〜', time:'120分' },
+        { id:'e3', name:'背中集中ケア', desc:'背中のニキビ・毛穴をすっきり', price:'¥10,000〜', time:'60分' },
+        { id:'e4', name:'ハーブピーリング', desc:'くすみ・色素沈着を徹底ケア', price:'¥15,000〜', time:'75分' },
+      ],
+      nail: [
+        { id:'n1', name:'ジェルネイル（単色）', desc:'定番の単色ジェルで長持ち仕上げ', price:'¥6,500〜', time:'60分' },
+        { id:'n2', name:'ジェルネイル（アート込み）', desc:'デザイン・アートを自由に選択', price:'¥9,000〜', time:'90分' },
+        { id:'n3', name:'フットジェルネイル', desc:'足元も美しく。角質ケア付き', price:'¥7,500〜', time:'90分' },
+        { id:'n4', name:'ネイルオフ＆ケア', desc:'丁寧なオフで爪を守る', price:'¥3,500〜', time:'40分' },
+      ],
+    };
+    const STAFF = [
+      { id:'any', name:'指名なし', spec:'空いているスタッフが担当', icon:'👩‍💼' },
+      { id:'s1', name:'田中 さくら', spec:'エステ・フェイシャル専門', icon:'👩' },
+      { id:'s2', name:'山本 あおい', spec:'ボディ・リンパケア専門', icon:'👩‍🦱' },
+      { id:'s3', name:'佐藤 みく', spec:'ネイルアート専門', icon:'💅' },
+    ];
+    const TIMES = ['10:00','10:30','11:00','11:30','12:00','13:00','13:30','14:00','14:30','15:00','15:30','16:00','16:30','17:00','17:30','18:00','18:30','19:00'];
+    const FULL_SLOTS = ['11:00','14:00','16:30']; // 満席サンプル
+
+    /* ===== 状態 ===== */
+    const state = { category: null, menuId: null, menuName: '', menuPrice: '', menuTime: '', staffId: null, staffName: '', date: null, time: null };
+    let currentStep = 1;
+    let calYear, calMonth;
+
+    /* ===== ステップ制御 ===== */
+    function goStep(n) {
+      document.getElementById(`panel-${currentStep}`).classList.remove('active');
+      document.getElementById(`panel-${n}`).classList.add('active');
+      document.querySelectorAll('.reserve-step').forEach(el => {
+        const s = parseInt(el.dataset.step);
+        el.classList.toggle('active', s === n);
+        el.classList.toggle('done', s < n);
+      });
+      currentStep = n;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (n === 2) renderStaff();
+      if (n === 3) renderCalendar();
+    }
+
+    /* ===== カテゴリ選択 ===== */
+    function selectCategory(cat) {
+      state.category = cat; state.menuId = null;
+      document.getElementById('cat-esthetic').classList.toggle('selected', cat === 'esthetic');
+      document.getElementById('cat-nail').classList.toggle('selected', cat === 'nail');
+      const list = document.getElementById('menu-list');
+      list.style.display = 'grid';
+      list.innerHTML = MENUS[cat].map(m => `
+        <div class="menu-select-item" id="menu-${m.id}" onclick="selectMenu('${m.id}','${m.name}','${m.price}','${m.time}')">
+          <div class="menu-select-item__radio"></div>
+          <div class="menu-select-item__info">
+            <p class="menu-select-item__name">${m.name}</p>
+            <p class="menu-select-item__detail">${m.desc}｜${m.time}</p>
+          </div>
+          <p class="menu-select-item__price">${m.price}</p>
+        </div>`).join('');
+      document.getElementById('btn-step1').disabled = true;
+    }
+
+    function selectMenu(id, name, price, time) {
+      state.menuId = id; state.menuName = name; state.menuPrice = price; state.menuTime = time;
+      document.querySelectorAll('.menu-select-item').forEach(el => el.classList.remove('selected'));
+      document.getElementById(`menu-${id}`).classList.add('selected');
+      document.getElementById('btn-step1').disabled = false;
+    }
+
+    /* ===== スタッフ選択 ===== */
+    function renderStaff() {
+      document.getElementById('staff-list').innerHTML = STAFF.map(s => `
+        <div class="staff-select-card ${state.staffId === s.id ? 'selected':''}" onclick="selectStaff('${s.id}','${s.name}')">
+          <div class="staff-select-card__icon">${s.icon}</div>
+          <p class="staff-select-card__name">${s.name}</p>
+          <p class="staff-select-card__spec">${s.spec}</p>
+        </div>`).join('');
+      document.getElementById('btn-step2').disabled = !state.staffId;
+    }
+
+    function selectStaff(id, name) {
+      state.staffId = id; state.staffName = name;
+      document.querySelectorAll('.staff-select-card').forEach(el => el.classList.remove('selected'));
+      event.currentTarget.classList.add('selected');
+      document.getElementById('btn-step2').disabled = false;
+    }
+
+    /* ===== カレンダー ===== */
+    function renderCalendar() {
+      const now = new Date();
+      if (!calYear) { calYear = now.getFullYear(); calMonth = now.getMonth(); }
+      const cal = document.getElementById('calendar');
+      const firstDay = new Date(calYear, calMonth, 1).getDay();
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+      const monthNames = ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
+      const dows = ['日','月','火','水','木','金','土'];
+
+      let days = '';
+      for (let i = 0; i < firstDay; i++) days += `<div class="calendar__day other-month"></div>`;
+      for (let d = 1; d <= daysInMonth; d++) {
+        const date = new Date(calYear, calMonth, d);
+        const dow = date.getDay();
+        const isPast = date < new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const isTue = dow === 2;
+        const isSel = state.date && state.date.getDate() === d && state.date.getMonth() === calMonth;
+        const isToday = d === now.getDate() && calMonth === now.getMonth() && calYear === now.getFullYear();
+        let cls = 'calendar__day';
+        if (isPast || isTue) cls += ' disabled closed';
+        else if (isSel) cls += ' selected';
+        else if (isToday) cls += ' today';
+        days += `<div class="${cls}" onclick="${isPast||isTue?'':'selectDate('+calYear+','+calMonth+','+d+')'}">${d}</div>`;
+      }
+
+      cal.innerHTML = `
+        <div class="calendar__head">
+          <button class="calendar__nav" onclick="changeMonth(-1)">‹</button>
+          <h3>${calYear}年 ${monthNames[calMonth]}</h3>
+          <button class="calendar__nav" onclick="changeMonth(1)">›</button>
+        </div>
+        <div class="calendar__body">
+          <div class="calendar__dow">${dows.map(d=>`<span>${d}</span>`).join('')}</div>
+          <div class="calendar__days">${days}</div>
+        </div>`;
+    }
+
+    function changeMonth(delta) {
+      calMonth += delta;
+      if (calMonth < 0) { calMonth = 11; calYear--; }
+      if (calMonth > 11) { calMonth = 0; calYear++; }
+      renderCalendar();
+    }
+
+    function selectDate(y, m, d) {
+      state.date = new Date(y, m, d); state.time = null;
+      renderCalendar();
+      const label = document.getElementById('selected-date-label');
+      label.textContent = `${y}年${m+1}月${d}日（${'日月水木金土'.split('')[state.date.getDay()%6===2?0:state.date.getDay()]}）の空き時間`;
+      renderTimeSlots();
+      document.getElementById('btn-step3').disabled = true;
+    }
+
+    function renderTimeSlots() {
+      document.getElementById('time-slots').innerHTML = TIMES.map(t => {
+        const full = FULL_SLOTS.includes(t);
+        return `<div class="time-slot${full?' full':''}" onclick="${full?'':'selectTime(\''+t+'\')'}">${full?t+'<br>満席':t}</div>`;
+      }).join('');
+    }
+
+    function selectTime(t) {
+      state.time = t;
+      document.querySelectorAll('.time-slot:not(.full)').forEach(el => el.classList.toggle('selected', el.textContent === t));
+      document.getElementById('btn-step3').disabled = false;
+    }
+
+    /* ===== お客様情報 → 確認 ===== */
+    function goToConfirm() {
+      const name = document.getElementById('name').value.trim();
+      const kana = document.getElementById('kana').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const tel = document.getElementById('tel').value.trim();
+      if (!name || !kana || !email || !tel) { alert('必須項目をすべて入力してください。'); return; }
+      const d = state.date;
+      const dateStr = `${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日`;
+      document.getElementById('confirm-box').innerHTML = `
+        <div class="confirm-row"><dt>メニュー</dt><dd>${state.menuName}</dd></div>
+        <div class="confirm-row"><dt>料金</dt><dd>${state.menuPrice}（${state.menuTime}）</dd></div>
+        <div class="confirm-row"><dt>担当スタッフ</dt><dd>${state.staffName}</dd></div>
+        <div class="confirm-row"><dt>日時</dt><dd>${dateStr} ${state.time}</dd></div>
+        <div class="confirm-row"><dt>お名前</dt><dd>${name}（${kana}）</dd></div>
+        <div class="confirm-row"><dt>メール</dt><dd>${email}</dd></div>
+        <div class="confirm-row"><dt>電話</dt><dd>${tel}</dd></div>
+        ${document.getElementById('note').value ? `<div class="confirm-row"><dt>ご要望</dt><dd>${document.getElementById('note').value}</dd></div>` : ''}
+      `;
+      goStep(5);
+    }
+
+    /* ===== 送信 ===== */
+    function submitReservation() {
+      // ここにAPIリクエストやメール送信処理を追加
+      document.getElementById(`panel-5`).classList.remove('active');
+      document.getElementById(`panel-done`).classList.add('active');
+      document.getElementById('step-indicator').style.display = 'none';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>

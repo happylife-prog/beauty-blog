@@ -10,33 +10,34 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-
   <header class="header">
     <div class="container header__inner">
-      <a href="index.html" class="header__logo">LUMIÈRE BEAUTÉ<span>Beauty Salon</span></a>
+      <a href="index.html" class="header__logo">LUMIÈRE BEAUTÉ<span>Esthetic & Nail Salon</span></a>
       <nav class="nav">
         <ul class="nav__list">
           <li><a href="index.html" class="nav__link">HOME</a></li>
-          <li><a href="about.html" class="nav__link">ABOUT</a></li>
           <li><a href="menu.html" class="nav__link">MENU</a></li>
+          <li><a href="gallery.html" class="nav__link">GALLERY</a></li>
+          <li><a href="staff.html" class="nav__link">STAFF</a></li>
           <li><a href="blog.html" class="nav__link">BLOG</a></li>
           <li><a href="contact.html" class="nav__link">CONTACT</a></li>
         </ul>
       </nav>
-      <a href="contact.html" class="header__cta">予約する</a>
+      <a href="reserve.html" class="header__cta">オンライン予約</a>
       <button class="hamburger" aria-label="メニュー"><span></span><span></span><span></span></button>
     </div>
   </header>
-
   <div class="mobile-nav">
     <button class="mobile-nav__close">✕</button>
     <ul class="mobile-nav__list">
       <li><a href="index.html" class="mobile-nav__link">HOME</a></li>
-      <li><a href="about.html" class="mobile-nav__link">ABOUT</a></li>
       <li><a href="menu.html" class="mobile-nav__link">MENU</a></li>
+      <li><a href="gallery.html" class="mobile-nav__link">GALLERY</a></li>
+      <li><a href="staff.html" class="mobile-nav__link">STAFF</a></li>
       <li><a href="blog.html" class="mobile-nav__link">BLOG</a></li>
       <li><a href="contact.html" class="mobile-nav__link">CONTACT</a></li>
     </ul>
+    <a href="reserve.html" class="btn btn--primary" style="margin-top:40px;justify-content:center;">オンライン予約</a>
   </div>
 
   <section class="page-hero">
@@ -46,83 +47,164 @@
     </div>
   </section>
 
-  <!-- FACIAL -->
-  <section class="section features">
-    <div class="container">
-      <div class="section__header" data-reveal>
-        <p class="section__eyebrow">Facial Care</p>
-        <h2 class="section__title">フェイシャルケア</h2>
-      </div>
-      <div class="menu__grid">
-        <div class="menu-card" data-reveal>
-          <h3 class="menu-card__name">✨ プレミアムフェイシャル</h3>
-          <p class="menu-card__desc">毛穴の汚れを徹底除去し、潤いとハリを取り戻す本格フェイシャルトリートメント。</p>
-          <p class="menu-card__price">¥12,000<span>〜（60分）</span></p>
-        </div>
-        <div class="menu-card" data-reveal>
-          <h3 class="menu-card__name">🌿 オーガニックフェイシャル</h3>
-          <p class="menu-card__desc">天然由来成分100%のオーガニック製品を使用。敏感肌の方にも安心のマイルドケア。</p>
-          <p class="menu-card__price">¥10,000<span>〜（60分）</span></p>
-        </div>
-        <div class="menu-card" data-reveal>
-          <h3 class="menu-card__name">💎 エイジングケアコース</h3>
-          <p class="menu-card__desc">ハリと弾力を集中的にケアするアンチエイジング特化コース。リフトアップ効果が高い。</p>
-          <p class="menu-card__price">¥18,000<span>〜（90分）</span></p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- HAIR -->
   <section class="section">
     <div class="container">
-      <div class="section__header" data-reveal>
-        <p class="section__eyebrow">Hair</p>
-        <h2 class="section__title">ヘアケア</h2>
+      <div class="menu-tabs">
+        <button class="menu-tab active" onclick="switchTab('esthetic', this)">✨ エステ</button>
+        <button class="menu-tab" onclick="switchTab('nail', this)">💅 ネイル</button>
+        <button class="menu-tab" onclick="switchTab('set', this)">🎁 セットプラン</button>
       </div>
-      <div class="menu__grid">
-        <div class="menu-card" data-reveal>
-          <h3 class="menu-card__name">✂️ カット＆スタイリング</h3>
-          <p class="menu-card__desc">お顔の形・骨格・ライフスタイルに合わせた、あなただけのベストスタイルをご提案。</p>
-          <p class="menu-card__price">¥8,000<span>〜（60分）</span></p>
-        </div>
-        <div class="menu-card" data-reveal>
-          <h3 class="menu-card__name">🎨 ヘアカラー</h3>
-          <p class="menu-card__desc">低ダメージカラー剤を使用。ツヤのある美しい仕上がりと色持ちの良さが人気。</p>
-          <p class="menu-card__price">¥12,000<span>〜（90分）</span></p>
-        </div>
-        <div class="menu-card" data-reveal>
-          <h3 class="menu-card__name">💆 ヘアトリートメント</h3>
-          <p class="menu-card__desc">傷んだ髪を内側から集中補修。サラサラ・ツヤツヤの美しい髪へ導きます。</p>
-          <p class="menu-card__price">¥6,000<span>〜（45分）</span></p>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- NAIL -->
-  <section class="section menu">
-    <div class="container">
-      <div class="section__header" data-reveal>
-        <p class="section__eyebrow">Nail</p>
-        <h2 class="section__title">ネイルケア</h2>
+      <!-- エステ -->
+      <div id="tab-esthetic" class="menu__grid">
+        <div class="menu-card" data-reveal>
+          <span class="menu-card__badge menu-card__badge--popular">人気No.1</span>
+          <h3 class="menu-card__name">小顔フェイシャルエステ</h3>
+          <p class="menu-card__desc">リンパドレナージュとフェイシャルマッサージを組み合わせた本格コース。むくみを解消し、すっきりとした小顔へ。毛穴ケア・保湿も同時に行います。</p>
+          <div class="menu-card__footer">
+            <p class="menu-card__price">¥13,000<span>〜</span></p>
+            <p class="menu-card__time">⏱ 90分</p>
+          </div>
+        </div>
+        <div class="menu-card" data-reveal>
+          <span class="menu-card__badge">ボディ</span>
+          <h3 class="menu-card__name">全身リンパドレナージュ</h3>
+          <p class="menu-card__desc">全身のリンパの流れを整え、老廃物を排出。むくみ・疲労・冷えにお悩みの方に特におすすめです。翌朝の軽さが違います。</p>
+          <div class="menu-card__footer">
+            <p class="menu-card__price">¥18,000<span>〜</span></p>
+            <p class="menu-card__time">⏱ 120分</p>
+          </div>
+        </div>
+        <div class="menu-card" data-reveal>
+          <span class="menu-card__badge">スキンケア</span>
+          <h3 class="menu-card__name">ハーブピーリング</h3>
+          <p class="menu-card__desc">天然ハーブ配合のピーリング剤で、肌の古い角質をやさしくオフ。くすみ・色素沈着・毛穴の黒ずみに効果的です。</p>
+          <div class="menu-card__footer">
+            <p class="menu-card__price">¥15,000<span>〜</span></p>
+            <p class="menu-card__time">⏱ 75分</p>
+          </div>
+        </div>
+        <div class="menu-card" data-reveal>
+          <span class="menu-card__badge">背中</span>
+          <h3 class="menu-card__name">背中集中クリアケア</h3>
+          <p class="menu-card__desc">背中のニキビ・毛穴詰まりを丁寧にケア。見えない部分も美しく整えます。特に夏前や結婚式前に人気のコース。</p>
+          <div class="menu-card__footer">
+            <p class="menu-card__price">¥10,000<span>〜</span></p>
+            <p class="menu-card__time">⏱ 60分</p>
+          </div>
+        </div>
+        <div class="menu-card" data-reveal>
+          <span class="menu-card__badge">初回限定</span>
+          <h3 class="menu-card__name">体験フェイシャルコース</h3>
+          <p class="menu-card__desc">はじめての方に向けた体験コース。カウンセリング＋フェイシャルケアで、あなたの肌に最適なコースをご提案します。</p>
+          <div class="menu-card__footer">
+            <p class="menu-card__price">¥5,500<span>（初回限定）</span></p>
+            <p class="menu-card__time">⏱ 60分</p>
+          </div>
+        </div>
+        <div class="menu-card" data-reveal>
+          <span class="menu-card__badge">ボディ</span>
+          <h3 class="menu-card__name">アロマボディトリートメント</h3>
+          <p class="menu-card__desc">好みのアロマオイルを選んでいただき、全身をリラクゼーション。心と体のバランスを整える癒しのコースです。</p>
+          <div class="menu-card__footer">
+            <p class="menu-card__price">¥16,000<span>〜</span></p>
+            <p class="menu-card__time">⏱ 90分</p>
+          </div>
+        </div>
       </div>
-      <div class="menu__grid">
+
+      <!-- ネイル -->
+      <div id="tab-nail" class="menu__grid" style="display:none">
         <div class="menu-card" data-reveal>
-          <h3 class="menu-card__name">💅 ジェルネイル（手）</h3>
-          <p class="menu-card__desc">200色以上のカラーとアートデザインから選べる。持ちの良いジェルで指先を美しく。</p>
-          <p class="menu-card__price">¥8,000<span>〜（90分）</span></p>
+          <span class="menu-card__badge menu-card__badge--popular">ネイル人気</span>
+          <h3 class="menu-card__name">ジェルネイル（アート込み）</h3>
+          <p class="menu-card__desc">200種以上のカラーとデザインから選べます。季節のトレンドデザインも対応。爪に優しいソフトジェルで長持ち仕上げ。</p>
+          <div class="menu-card__footer">
+            <p class="menu-card__price">¥9,000<span>〜</span></p>
+            <p class="menu-card__time">⏱ 90分</p>
+          </div>
         </div>
         <div class="menu-card" data-reveal>
-          <h3 class="menu-card__name">🦶 フットネイル</h3>
-          <p class="menu-card__desc">足元のケアも抜かりなく。角質ケア付きで、サンダルシーズンも自信を持って。</p>
-          <p class="menu-card__price">¥7,000<span>〜（90分）</span></p>
+          <span class="menu-card__badge">定番</span>
+          <h3 class="menu-card__name">ジェルネイル（単色）</h3>
+          <p class="menu-card__desc">シンプルに仕上げたい方におすすめ。豊富なカラーバリエーションから、お好きな色をお選びいただけます。</p>
+          <div class="menu-card__footer">
+            <p class="menu-card__price">¥6,500<span>〜</span></p>
+            <p class="menu-card__time">⏱ 60分</p>
+          </div>
         </div>
         <div class="menu-card" data-reveal>
-          <h3 class="menu-card__name">🌸 ネイルオフ＆ケア</h3>
-          <p class="menu-card__desc">爪や皮膚を傷めない丁寧なオフ。爪の状態を見ながらケアします。</p>
-          <p class="menu-card__price">¥3,000<span>〜（30分）</span></p>
+          <span class="menu-card__badge">フット</span>
+          <h3 class="menu-card__name">フットジェルネイル</h3>
+          <p class="menu-card__desc">フットバス＋角質ケア＋ジェルネイルの贅沢コース。サンダルシーズンや旅行前に大人気です。</p>
+          <div class="menu-card__footer">
+            <p class="menu-card__price">¥7,500<span>〜</span></p>
+            <p class="menu-card__time">⏱ 90分</p>
+          </div>
         </div>
+        <div class="menu-card" data-reveal>
+          <span class="menu-card__badge">ケア</span>
+          <h3 class="menu-card__name">ネイルオフ＆ケア</h3>
+          <p class="menu-card__desc">爪や皮膚を傷めない丁寧なオフ。甘皮ケア・爪の形成も含め、次のネイルが映える土台を整えます。</p>
+          <div class="menu-card__footer">
+            <p class="menu-card__price">¥3,500<span>〜</span></p>
+            <p class="menu-card__time">⏱ 40分</p>
+          </div>
+        </div>
+        <div class="menu-card" data-reveal>
+          <span class="menu-card__badge">プレミアム</span>
+          <h3 class="menu-card__name">3Dネイルアート</h3>
+          <p class="menu-card__desc">立体感のある繊細なアートワーク。特別な日やイベントに向けた、唯一無二のデザインをご提案します。</p>
+          <div class="menu-card__footer">
+            <p class="menu-card__price">¥13,000<span>〜</span></p>
+            <p class="menu-card__time">⏱ 120分</p>
+          </div>
+        </div>
+        <div class="menu-card" data-reveal>
+          <span class="menu-card__badge">ブライダル</span>
+          <h3 class="menu-card__name">ブライダルネイル</h3>
+          <p class="menu-card__desc">大切な日に相応しい特別なネイル。事前カウンセリングでドレスやテーマに合わせたデザインをご提案します。</p>
+          <div class="menu-card__footer">
+            <p class="menu-card__price">¥18,000<span>〜</span></p>
+            <p class="menu-card__time">⏱ 150分</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- セットプラン -->
+      <div id="tab-set" class="menu__grid" style="display:none">
+        <div class="menu-card" data-reveal>
+          <span class="menu-card__badge menu-card__badge--popular">おトク</span>
+          <h3 class="menu-card__name">フェイシャル＋ネイルセット</h3>
+          <p class="menu-card__desc">フェイシャルエステとジェルネイル（単色）のお得なセットプラン。一日で顔も手も美しく仕上げます。</p>
+          <div class="menu-card__footer">
+            <p class="menu-card__price">¥17,000<span>〜（通常¥19,500）</span></p>
+            <p class="menu-card__time">⏱ 150分</p>
+          </div>
+        </div>
+        <div class="menu-card" data-reveal>
+          <span class="menu-card__badge">フルケア</span>
+          <h3 class="menu-card__name">全身リンパ＋フットネイルセット</h3>
+          <p class="menu-card__desc">全身リンパドレナージュとフットジェルネイルの豪華セット。身も心もリフレッシュできる最上位コース。</p>
+          <div class="menu-card__footer">
+            <p class="menu-card__price">¥23,000<span>〜（通常¥25,500）</span></p>
+            <p class="menu-card__time">⏱ 210分</p>
+          </div>
+        </div>
+        <div class="menu-card" data-reveal>
+          <span class="menu-card__badge">ブライダル</span>
+          <h3 class="menu-card__name">花嫁フルビューティーコース</h3>
+          <p class="menu-card__desc">フェイシャル＋ボディ＋ブライダルネイルの特別プラン。大切な一日の前に、全身を最高の状態へ整えます。</p>
+          <div class="menu-card__footer">
+            <p class="menu-card__price">¥35,000<span>〜</span></p>
+            <p class="menu-card__time">⏱ 270分</p>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align:center;margin-top:56px" data-reveal>
+        <p style="color:var(--color-text-light);font-size:0.85rem;margin-bottom:24px">※ 表示価格はすべて税込です。初回カウンセリング（30分）は無料です。</p>
+        <a href="reserve.html" class="btn btn--primary btn--lg">このメニューで予約する</a>
       </div>
     </div>
   </section>
@@ -130,35 +212,28 @@
   <section class="cta-section">
     <div class="container">
       <p class="cta-section__eyebrow">RESERVATION</p>
-      <h2 class="cta-section__title">ご予約・お問い合わせ</h2>
-      <p class="cta-section__desc">はじめての方は無料カウンセリングから。<br>お気軽にご連絡ください。</p>
-      <a href="contact.html" class="btn btn--white">予約フォームへ</a>
+      <h2 class="cta-section__title">24時間オンライン予約受付中</h2>
+      <p class="cta-section__desc">メニュー・スタッフ・日時をその場で選んで、簡単にご予約いただけます。</p>
+      <a href="reserve.html" class="btn btn--white btn--lg">今すぐ予約する →</a>
     </div>
   </section>
 
   <footer class="footer">
     <div class="container">
       <div class="footer__grid">
-        <div>
-          <p class="footer__logo">LUMIÈRE BEAUTÉ</p>
-          <p class="footer__about">あなたの内なる美しさを引き出す、上質なプライベートサロンです。</p>
-        </div>
+        <div><p class="footer__logo">LUMIÈRE BEAUTÉ</p><p class="footer__about">渋谷の完全個室エステ・ネイルサロン。</p></div>
         <div>
           <p class="footer__heading">Navigation</p>
           <ul class="footer__links">
-            <li><a href="index.html">HOME</a></li>
-            <li><a href="about.html">ABOUT</a></li>
-            <li><a href="menu.html">MENU</a></li>
-            <li><a href="blog.html">BLOG</a></li>
-            <li><a href="contact.html">CONTACT</a></li>
+            <li><a href="index.html">HOME</a></li><li><a href="menu.html">MENU</a></li>
+            <li><a href="gallery.html">GALLERY</a></li><li><a href="staff.html">STAFF</a></li>
+            <li><a href="blog.html">BLOG</a></li><li><a href="contact.html">CONTACT</a></li>
           </ul>
         </div>
         <div>
           <p class="footer__heading">Info</p>
           <ul class="footer__links">
-            <li>📍 東京都渋谷区〇〇1-2-3</li>
-            <li>📞 03-XXXX-XXXX</li>
-            <li>🕐 10:00〜20:00（火曜定休）</li>
+            <li>📍 東京都渋谷区〇〇1-2-3</li><li>📞 03-XXXX-XXXX</li><li>🕐 10:00〜20:00（火曜定休）</li>
           </ul>
         </div>
       </div>
@@ -167,5 +242,12 @@
   </footer>
 
   <script src="js/main.js"></script>
+  <script>
+    function switchTab(tab, btn) {
+      ['esthetic','nail','set'].forEach(t => document.getElementById('tab-'+t).style.display = t === tab ? 'grid' : 'none');
+      document.querySelectorAll('.menu-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+  </script>
 </body>
 </html>
