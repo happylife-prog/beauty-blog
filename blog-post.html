@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>記事 | LUMIÈRE BEAUTÉ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="header__logo">LUMIÈRE BEAUTÉ<span>Beauty Salon</span></a>
+      <nav class="nav">
+        <ul class="nav__list">
+          <li><a href="index.html" class="nav__link">HOME</a></li>
+          <li><a href="about.html" class="nav__link">ABOUT</a></li>
+          <li><a href="menu.html" class="nav__link">MENU</a></li>
+          <li><a href="blog.html" class="nav__link">BLOG</a></li>
+          <li><a href="contact.html" class="nav__link">CONTACT</a></li>
+        </ul>
+      </nav>
+      <a href="contact.html" class="header__cta">予約する</a>
+      <button class="hamburger" aria-label="メニュー"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <div class="mobile-nav">
+    <button class="mobile-nav__close">✕</button>
+    <ul class="mobile-nav__list">
+      <li><a href="index.html" class="mobile-nav__link">HOME</a></li>
+      <li><a href="about.html" class="mobile-nav__link">ABOUT</a></li>
+      <li><a href="menu.html" class="mobile-nav__link">MENU</a></li>
+      <li><a href="blog.html" class="mobile-nav__link">BLOG</a></li>
+      <li><a href="contact.html" class="mobile-nav__link">CONTACT</a></li>
+    </ul>
+  </div>
+
+  <div id="article-content">
+    <div class="loading" style="padding:120px 0"><div class="loading__spinner"></div></div>
+  </div>
+
+  <section class="cta-section">
+    <div class="container">
+      <p class="cta-section__eyebrow">RESERVATION</p>
+      <h2 class="cta-section__title">まずは無料カウンセリングから</h2>
+      <p class="cta-section__desc">お肌のお悩みや理想のスタイルについて、お気軽にご相談ください。</p>
+      <a href="contact.html" class="btn btn--white">無料カウンセリングを予約</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <p class="footer__logo">LUMIÈRE BEAUTÉ</p>
+          <p class="footer__about">あなたの内なる美しさを引き出す、上質なプライベートサロンです。</p>
+        </div>
+        <div>
+          <p class="footer__heading">Navigation</p>
+          <ul class="footer__links">
+            <li><a href="index.html">HOME</a></li>
+            <li><a href="about.html">ABOUT</a></li>
+            <li><a href="menu.html">MENU</a></li>
+            <li><a href="blog.html">BLOG</a></li>
+            <li><a href="contact.html">CONTACT</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer__heading">Info</p>
+          <ul class="footer__links">
+            <li>📍 東京都渋谷区〇〇1-2-3</li>
+            <li>📞 03-XXXX-XXXX</li>
+            <li>🕐 10:00〜20:00（火曜定休）</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom"><p>© 2026 LUMIÈRE BEAUTÉ. All rights reserved.</p></div>
+    </div>
+  </footer>
+
+  <script src="js/wp-api.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    const slug = new URLSearchParams(location.search).get('slug');
+    const container = document.getElementById('article-content');
+
+    (async () => {
+      if (!slug) { location.href = 'blog.html'; return; }
+      try {
+        const post = await fetchPost(slug);
+        if (!post) throw new Error('not found');
+        document.title = `${post.title.rendered} | LUMIÈRE BEAUTÉ`;
+        const img = getFeaturedImage(post);
+        const cat = post._embedded?.['wp:term']?.[0]?.[0]?.name || 'BEAUTY';
+        container.innerHTML = `
+          <div class="article">
+            <span class="article__cat">${cat}</span>
+            <h1 class="article__title">${post.title.rendered}</h1>
+            <p class="article__meta">${formatDate(post.date)}</p>
+            ${img !== 'images/no-image.jpg' ? `<img class="article__thumbnail" src="${img}" alt="${post.title.rendered}">` : ''}
+            <div class="article__content">${post.content.rendered}</div>
+            <div style="margin-top:48px">
+              <a href="blog.html" class="btn btn--outline">← 記事一覧に戻る</a>
+            </div>
+          </div>
+        `;
+      } catch {
+        container.innerHTML = '<div class="article"><p style="color:var(--color-text-light)">記事が見つかりませんでした。</p><a href="blog.html" class="btn btn--outline" style="margin-top:24px">← 記事一覧に戻る</a></div>';
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CONTACT | LUMIÈRE BEAUTÉ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="header__logo">LUMIÈRE BEAUTÉ<span>Beauty Salon</span></a>
+      <nav class="nav">
+        <ul class="nav__list">
+          <li><a href="index.html" class="nav__link">HOME</a></li>
+          <li><a href="about.html" class="nav__link">ABOUT</a></li>
+          <li><a href="menu.html" class="nav__link">MENU</a></li>
+          <li><a href="blog.html" class="nav__link">BLOG</a></li>
+          <li><a href="contact.html" class="nav__link">CONTACT</a></li>
+        </ul>
+      </nav>
+      <a href="contact.html" class="header__cta">予約する</a>
+      <button class="hamburger" aria-label="メニュー"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <div class="mobile-nav">
+    <button class="mobile-nav__close">✕</button>
+    <ul class="mobile-nav__list">
+      <li><a href="index.html" class="mobile-nav__link">HOME</a></li>
+      <li><a href="about.html" class="mobile-nav__link">ABOUT</a></li>
+      <li><a href="menu.html" class="mobile-nav__link">MENU</a></li>
+      <li><a href="blog.html" class="mobile-nav__link">BLOG</a></li>
+      <li><a href="contact.html" class="mobile-nav__link">CONTACT</a></li>
+    </ul>
+  </div>
+
+  <section class="page-hero">
+    <div class="container">
+      <p class="page-hero__eyebrow">Contact & Reservation</p>
+      <h1 class="page-hero__title">お問い合わせ・ご予約</h1>
+    </div>
+  </section>
+
+  <section class="section features">
+    <div class="container">
+      <div style="display:grid;grid-template-columns:1fr 1.4fr;gap:64px;align-items:start">
+
+        <!-- 左：案内 -->
+        <div data-reveal>
+          <p class="section__eyebrow">Get in Touch</p>
+          <h2 class="section__title" style="text-align:left;margin-bottom:24px">ご予約・お問い合わせ</h2>
+          <p style="color:var(--color-text-light);line-height:1.9;margin-bottom:40px;font-size:0.95rem">
+            はじめての方は無料カウンセリング（30分）を承っております。<br>
+            お気軽にフォームよりご連絡ください。通常1〜2営業日以内にご返信いたします。
+          </p>
+
+          <div style="display:flex;flex-direction:column;gap:20px">
+            <div style="display:flex;align-items:center;gap:16px">
+              <div style="width:44px;height:44px;background:var(--color-secondary);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0">📞</div>
+              <div>
+                <p style="font-size:0.75rem;color:var(--color-text-light);margin-bottom:2px">お電話</p>
+                <p style="font-weight:500">03-XXXX-XXXX</p>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:16px">
+              <div style="width:44px;height:44px;background:var(--color-secondary);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0">📍</div>
+              <div>
+                <p style="font-size:0.75rem;color:var(--color-text-light);margin-bottom:2px">住所</p>
+                <p style="font-weight:500">東京都渋谷区〇〇1-2-3 ビル3F</p>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:16px">
+              <div style="width:44px;height:44px;background:var(--color-secondary);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0">🕐</div>
+              <div>
+                <p style="font-size:0.75rem;color:var(--color-text-light);margin-bottom:2px">営業時間</p>
+                <p style="font-weight:500">10:00〜20:00（火曜定休）</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右：フォーム -->
+        <div class="contact-form" style="max-width:none" data-reveal>
+          <form id="contact-form" novalidate>
+            <div class="form-group">
+              <label class="form-label">お名前<span class="required">必須</span></label>
+              <input type="text" class="form-input" name="name" placeholder="山田 花子" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">メールアドレス<span class="required">必須</span></label>
+              <input type="email" class="form-input" name="email" placeholder="example@email.com" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">電話番号</label>
+              <input type="tel" class="form-input" name="tel" placeholder="090-XXXX-XXXX">
+            </div>
+            <div class="form-group">
+              <label class="form-label">ご希望メニュー</label>
+              <select class="form-input" name="menu">
+                <option value="">選択してください</option>
+                <option>無料カウンセリング</option>
+                <option>フェイシャルケア</option>
+                <option>ヘアカット・カラー</option>
+                <option>ネイル</option>
+                <option>その他</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">ご希望日時（第1・第2希望）</label>
+              <input type="text" class="form-input" name="date" placeholder="例：6/15（土）14時頃、6/16（日）午前">
+            </div>
+            <div class="form-group">
+              <label class="form-label">メッセージ・ご要望</label>
+              <textarea class="form-textarea" name="message" placeholder="お悩みやご要望などお気軽にお書きください。"></textarea>
+            </div>
+            <button type="submit" class="btn btn--primary" style="width:100%;justify-content:center;font-size:1rem;padding:16px">
+              送信する
+            </button>
+          </form>
+
+          <!-- 送信完了メッセージ -->
+          <div id="form-success" style="display:none;text-align:center;padding:48px 0">
+            <div style="font-size:3rem;margin-bottom:16px">✅</div>
+            <h3 style="font-family:var(--font-serif);font-size:1.4rem;margin-bottom:12px">送信が完了しました</h3>
+            <p style="color:var(--color-text-light);line-height:1.9">
+              お問い合わせありがとうございます。<br>
+              1〜2営業日以内にご返信いたします。
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <p class="footer__logo">LUMIÈRE BEAUTÉ</p>
+          <p class="footer__about">あなたの内なる美しさを引き出す、上質なプライベートサロンです。</p>
+        </div>
+        <div>
+          <p class="footer__heading">Navigation</p>
+          <ul class="footer__links">
+            <li><a href="index.html">HOME</a></li>
+            <li><a href="about.html">ABOUT</a></li>
+            <li><a href="menu.html">MENU</a></li>
+            <li><a href="blog.html">BLOG</a></li>
+            <li><a href="contact.html">CONTACT</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer__heading">Info</p>
+          <ul class="footer__links">
+            <li>📍 東京都渋谷区〇〇1-2-3</li>
+            <li>📞 03-XXXX-XXXX</li>
+            <li>🕐 10:00〜20:00（火曜定休）</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom"><p>© 2026 LUMIÈRE BEAUTÉ. All rights reserved.</p></div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    document.getElementById('contact-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      // ここにフォーム送信処理を実装（Formspree / メールサーバー等）
+      this.style.display = 'none';
+      document.getElementById('form-success').style.display = 'block';
+    });
+  </script>
+</body>
+</html>

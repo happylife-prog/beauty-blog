@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUMIÈRE BEAUTÉ | 美容サロン</title>
+  <meta name="description" content="あなたの美しさを引き出す、上質な美容体験をお届けします。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="header__logo">
+        LUMIÈRE BEAUTÉ
+        <span>Beauty Salon</span>
+      </a>
+      <nav class="nav">
+        <ul class="nav__list">
+          <li><a href="index.html" class="nav__link">HOME</a></li>
+          <li><a href="about.html" class="nav__link">ABOUT</a></li>
+          <li><a href="menu.html" class="nav__link">MENU</a></li>
+          <li><a href="blog.html" class="nav__link">BLOG</a></li>
+          <li><a href="contact.html" class="nav__link">CONTACT</a></li>
+        </ul>
+      </nav>
+      <a href="contact.html" class="header__cta">予約する</a>
+      <button class="hamburger" aria-label="メニュー">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MOBILE NAV -->
+  <div class="mobile-nav">
+    <button class="mobile-nav__close">✕</button>
+    <ul class="mobile-nav__list">
+      <li><a href="index.html" class="mobile-nav__link">HOME</a></li>
+      <li><a href="about.html" class="mobile-nav__link">ABOUT</a></li>
+      <li><a href="menu.html" class="mobile-nav__link">MENU</a></li>
+      <li><a href="blog.html" class="mobile-nav__link">BLOG</a></li>
+      <li><a href="contact.html" class="mobile-nav__link">CONTACT</a></li>
+    </ul>
+    <a href="contact.html" class="btn btn--primary" style="margin-top:40px;justify-content:center;">予約する</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero__bg"></div>
+    <div class="container hero__content">
+      <p class="hero__eyebrow">Welcome to Lumière Beauté</p>
+      <h1 class="hero__title">
+        あなたの中にある<br>
+        <em>美しさ</em>を、解き放つ。
+      </h1>
+      <p class="hero__desc">
+        上質な素材と熟練のスタッフによる、<br>
+        特別な美容体験をご提供します。
+      </p>
+      <div class="hero__btns">
+        <a href="menu.html" class="btn btn--primary">メニューを見る</a>
+        <a href="blog.html" class="btn btn--outline">ブログを読む</a>
+      </div>
+    </div>
+    <div class="hero__scroll">
+      <span>SCROLL</span>
+      <div class="hero__scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section features">
+    <div class="container">
+      <div class="section__header" data-reveal>
+        <p class="section__eyebrow">Our Promise</p>
+        <h2 class="section__title">選ばれる3つの理由</h2>
+        <p class="section__desc">お客様一人ひとりに合わせた、最高の美容体験をお届けします。</p>
+      </div>
+      <div class="features__grid">
+        <div class="feature-card" data-reveal>
+          <div class="feature-card__icon">✨</div>
+          <h3 class="feature-card__title">上質な素材</h3>
+          <p class="feature-card__text">厳選した天然由来の美容成分のみを使用。肌に優しく、確かな効果をお届けします。</p>
+        </div>
+        <div class="feature-card" data-reveal>
+          <div class="feature-card__icon">👩‍⚕️</div>
+          <h3 class="feature-card__title">熟練スタッフ</h3>
+          <p class="feature-card__text">経験豊富なビューティーエキスパートが、あなたの悩みに寄り添いカウンセリングから丁寧にサポート。</p>
+        </div>
+        <div class="feature-card" data-reveal>
+          <div class="feature-card__icon">🌿</div>
+          <h3 class="feature-card__title">くつろぎの空間</h3>
+          <p class="feature-card__text">日常から離れ、心も体も癒される上質なプライベートサロンをご用意しています。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOG (WordPress API) -->
+  <section class="section" id="blog">
+    <div class="container">
+      <div class="section__header" data-reveal>
+        <p class="section__eyebrow">Beauty Blog</p>
+        <h2 class="section__title">最新のブログ記事</h2>
+        <p class="section__desc">美容のヒントやサロンの最新情報をお届けします。</p>
+      </div>
+      <div id="home-posts" class="blog__grid">
+        <div class="loading"><div class="loading__spinner"></div></div>
+      </div>
+      <div class="blog__more" data-reveal>
+        <a href="blog.html" class="btn btn--outline">すべての記事を見る</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU PREVIEW -->
+  <section class="section menu">
+    <div class="container">
+      <div class="section__header" data-reveal>
+        <p class="section__eyebrow">Menu</p>
+        <h2 class="section__title">人気メニュー</h2>
+      </div>
+      <div class="menu__grid">
+        <div class="menu-card" data-reveal>
+          <h3 class="menu-card__name">フェイシャルトリートメント</h3>
+          <p class="menu-card__desc">肌の深部まで潤いを届ける、プレミアムフェイシャルケア。毛穴の汚れを取り除き、透明感あふれる肌へ。</p>
+          <p class="menu-card__price">¥12,000<span>〜（60分）</span></p>
+        </div>
+        <div class="menu-card" data-reveal>
+          <h3 class="menu-card__name">ヘアカラー＆トリートメント</h3>
+          <p class="menu-card__desc">ダメージを最小限に抑えた低刺激カラー。艶やかで美しい仕上がりをお約束します。</p>
+          <p class="menu-card__price">¥18,000<span>〜（120分）</span></p>
+        </div>
+        <div class="menu-card" data-reveal>
+          <h3 class="menu-card__name">ジェルネイル</h3>
+          <p class="menu-card__desc">豊富なカラーとデザインから、あなたのスタイルに合ったネイルをご提案します。</p>
+          <p class="menu-card__price">¥8,000<span>〜（90分）</span></p>
+        </div>
+      </div>
+      <div class="blog__more" data-reveal>
+        <a href="menu.html" class="btn btn--outline">全メニューを見る</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="container">
+      <p class="cta-section__eyebrow">RESERVATION</p>
+      <h2 class="cta-section__title">まずは無料カウンセリングから</h2>
+      <p class="cta-section__desc">お肌のお悩みや理想のスタイルについて、<br>お気軽にご相談ください。</p>
+      <a href="contact.html" class="btn btn--white">無料カウンセリングを予約</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <p class="footer__logo">LUMIÈRE BEAUTÉ</p>
+          <p class="footer__about">あなたの内なる美しさを引き出す、上質なプライベートサロンです。お客様一人ひとりの魅力を最大限に引き出すサービスをご提供します。</p>
+        </div>
+        <div>
+          <p class="footer__heading">Navigation</p>
+          <ul class="footer__links">
+            <li><a href="index.html">HOME</a></li>
+            <li><a href="about.html">ABOUT</a></li>
+            <li><a href="menu.html">MENU</a></li>
+            <li><a href="blog.html">BLOG</a></li>
+            <li><a href="contact.html">CONTACT</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer__heading">Info</p>
+          <ul class="footer__links">
+            <li>📍 東京都渋谷区〇〇1-2-3</li>
+            <li>📞 03-XXXX-XXXX</li>
+            <li>🕐 10:00〜20:00（火曜定休）</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>© 2026 LUMIÈRE BEAUTÉ. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/wp-api.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // トップページ: 最新6件を取得
+    (async () => {
+      const container = document.getElementById('home-posts');
+      try {
+        const { posts } = await fetchPosts(6);
+        if (!posts.length) {
+          container.innerHTML = '<p style="text-align:center;color:var(--color-text-light)">記事がありません</p>';
+          return;
+        }
+        container.innerHTML = posts.map(post => `
+          <a href="blog-post.html?slug=${post.slug}" class="blog-card">
+            ${getFeaturedImage(post) !== 'images/no-image.jpg'
+              ? `<img class="blog-card__img" src="${getFeaturedImage(post)}" alt="${post.title.rendered}" loading="lazy">`
+              : `<div class="blog-card__img-placeholder">💄</div>`
+            }
+            <div class="blog-card__body">
+              <span class="blog-card__cat">${post._embedded?.['wp:term']?.[0]?.[0]?.name || 'BEAUTY'}</span>
+              <h3 class="blog-card__title">${post.title.rendered}</h3>
+              <p class="blog-card__meta">${formatDate(post.date)}</p>
+            </div>
+          </a>
+        `).join('');
+      } catch {
+        container.innerHTML = '<p style="text-align:center;color:var(--color-text-light)">記事を読み込めませんでした。WordPressのURLを設定してください。</p>';
+      }
+    })();
+  </script>
+</body>
+</html>
